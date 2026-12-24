@@ -1,5 +1,5 @@
 // Keeps the app working offline. Bump the version after changing files.
-const V = 'subs-v3';
+const V = 'subs-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
