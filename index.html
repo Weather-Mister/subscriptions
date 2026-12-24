@@ -147,7 +147,7 @@ ul.rows{list-style:none;margin:0;padding:0}
 /* stats */
 .stats{margin-top:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .st{background:#fff;border-radius:18px;padding:15px 16px;box-shadow:0 0 0 1px rgba(17,24,39,.035),var(--sh2)}
-.st b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;line-height:1.25}
 .st span{font-size:12.5px;color:var(--mute)}
 .note{margin:22px 0 0;text-align:center;font-size:12px;color:var(--mute)}
 
@@ -451,6 +451,7 @@ function render(){
   const mx=Object.keys(pm).some(c=>c!==P), m1=sumIn(pm,P), ap='';
   $('stats').hidden=false;
   $('stats').innerHTML=`<div class="st"><b>${esc(ap+money(m1,P))}</b><span>A month on average</span></div><div class="st"><b>${esc(ap+money(m1*12,P))}</b><span>A year, across ${items.length} bill${items.length>1?'s':''}</span></div>`;
+ fitStats();
  }else $('stats').hidden=true;
  $('note').textContent=mode==='loading'?'Loading your bills':mode==='db'?'Saved to your Claude account':'Saved on this phone. Use Settings to copy a backup.';
 }
@@ -502,6 +503,8 @@ function rowHtml(r){
  return `<li><button class="row${paid?' paid':''}" data-edit="${esc(it.id)}">${tile(it,'md')}<span class="rt"><b>${esc(it.name)}</b><small>${WD[dt.getDay()]}, ${MS[S.vm]} ${d}${rel?`<em>${rel}</em>`:''}</small></span><span class="ra"><b>${esc(money(+it.amount,it.cur))}</b><small>${paid?'renewed':esc(cycleLabel(it))}</small></span></button></li>`;
 }
 
+function fitStats(){requestAnimationFrame(()=>{document.querySelectorAll('.st b').forEach(el=>{let f=22;el.style.fontSize=f+'px';while(el.scrollWidth>el.clientWidth&&f>12){f-=1;el.style.fontSize=f+'px'}})})}
+addEventListener('resize',fitStats);
 let tw=0;
 function tween(to,c,approx){
  const el=$('total'), from=shownTotal, t0=performance.now(), dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
