@@ -448,7 +448,7 @@ function render(){
  /* stats */
  if(items.length){
   const pm={};for(const it of items)pm[it.cur]=(pm[it.cur]||0)+perMonth(it);
-  const mx=Object.keys(pm).some(c=>c!==P), m1=sumIn(pm,P), ap=mx?'≈ ':'';
+  const mx=Object.keys(pm).some(c=>c!==P), m1=sumIn(pm,P), ap='';
   $('stats').hidden=false;
   $('stats').innerHTML=`<div class="st"><b>${esc(ap+money(m1,P))}</b><span>A month on average</span></div><div class="st"><b>${esc(ap+money(m1*12,P))}</b><span>A year, across ${items.length} bill${items.length>1?'s':''}</span></div>`;
  }else $('stats').hidden=true;
@@ -506,7 +506,7 @@ let tw=0;
 function tween(to,c,approx){
  const el=$('total'), from=shownTotal, t0=performance.now(), dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
  cancelAnimationFrame(tw);
- const paint=v=>{el.innerHTML=(approx?'<span class="ap">≈</span>':'')+'<span class="sym">'+esc(SYM[c]||c)+'</span>'+esc(fmt(v,c))};
+ const paint=v=>{el.innerHTML='<span class="sym">'+esc(SYM[c]||c)+'</span>'+esc(fmt(v,c))};
  const step=t=>{const k=dur?Math.min(1,(t-t0)/dur):1, e=1-Math.pow(1-k,3), v=from+(to-from)*e; paint(k<1?(digits(to,c)?v:Math.round(v)):to); shownTotal=k<1?v:to; if(k<1)tw=requestAnimationFrame(step)};
  tw=requestAnimationFrame(step);
 }
