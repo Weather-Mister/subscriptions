@@ -63,9 +63,10 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* notebook */
 .nb{position:relative;padding-top:12px;margin:0 2px}
 .rings{position:absolute;z-index:3;top:0;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}
-.rings i{display:block;width:6px;height:22px;border-radius:3px;background:linear-gradient(90deg,#8a8f98,#e9ebee 45%,#a3a8b0 70%,#6f747c);box-shadow:0 1px 1px rgba(0,0,0,.18),1px 3px 3px -1px rgba(0,0,0,.28)}
+.rings i{position:relative;display:block;width:6px;height:22px;border-radius:3px;background:linear-gradient(90deg,#8a8f98,#e9ebee 45%,#a3a8b0 70%,#6f747c);box-shadow:0 1px 1px rgba(0,0,0,.18),1px 3px 3px -1px rgba(0,0,0,.28)}
+.rings i::after{content:"";position:absolute;left:50%;top:24px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#dfe2e8;box-shadow:inset 0 1px 1px rgba(17,24,39,.25)}
 .card{position:relative;z-index:2;background:var(--card);border-radius:18px;padding:24px 12px 10px;box-shadow:0 0 0 1px rgba(17,24,39,.04),var(--sh3);touch-action:pan-y}
-.card::before{content:"";position:absolute;top:8px;left:22px;right:22px;height:6px;background:radial-gradient(circle,light-dark(#d9dbe0,#000) 2.4px,transparent 3px) 0 0/calc((100% - 6px)/12) 6px repeat-x;background-position:0 0;opacity:.9}
+
 .nb::after{content:"";position:absolute;z-index:1;left:8px;right:8px;bottom:-6px;height:30px;border-radius:0 0 16px 16px;background:#fbfbfc;box-shadow:0 0 0 1px rgba(17,24,39,.05),0 10px 22px -12px rgba(17,24,39,.28)}
 .ch{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px}
 .mt{display:flex;align-items:baseline;gap:6px;font-size:19px;font-weight:600;letter-spacing:-.02em;padding:6px 4px;border-radius:8px}
