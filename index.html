@@ -222,7 +222,7 @@ textarea{width:100%;border:0;background:none;outline:0;resize:none;min-height:64
   <section class="hero" aria-live="polite">
     <div class="total" id="total"><span class="sym">NT$</span>0</div>
     <p class="due" id="due">Due this month</p>
-    <p class="sub" id="sub"></p>
+    <p class="sub" id="sub" hidden></p>
   </section>
 
   <section class="nb">
@@ -423,7 +423,7 @@ function render(){
   const others=curs.filter(c=>c!==P).map(c=>'1 '+c+' = '+money(conv(1,c,P),P));
   sub.push('Made of '+esc(parts.join(' and '))+'. Converted with '+esc(others.join(', '))+', an estimate you can change in Settings.');
  }
- $('sub').innerHTML=sub.join(' ');
+ $('sub').hidden=true;
  /* calendar */
  $('mName').textContent=MN[vm]; $('mYear').textContent=vy;
  $('mToday').hidden=isCur;
